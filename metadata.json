@@ -1,0 +1,7 @@
+{
+  "name": "Cortex Prime",
+  "description": "Advanced AI assistant powered by Gemini 2.5 and 3.0 models. Features text generation, image creation, speech synthesis, and code execution capabilities in a responsive, glassmorphic interface.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

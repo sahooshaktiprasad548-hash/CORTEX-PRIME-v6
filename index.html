@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- interactive-widget=resizes-content is CRITICAL for the "keyboard lift" feature on modern mobile browsers -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
+    <title>Cortex Prime</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
+    <style>
+        :root {
+            --bg-color: #050505;
+            --sidebar-bg: #09090b;
+        }
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #e4e4e7;
+            overflow: hidden; /* Prevent body scroll, handle in app container */
+            height: 100dvh; /* Use dynamic viewport height */
+        }
+        
+        /* Custom Scrollbar */
+        .custom-scrollbar::-webkit-scrollbar { width: 5px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #52525b; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+
+        /* Animations */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { animation: fadeIn 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+        
+        @keyframes scaleIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .animate-scale-in { animation: scaleIn 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+
+        /* Markdown Styles */
+        .markdown-body p { margin-bottom: 0.8rem; line-height: 1.7; }
+        .markdown-body h1, .markdown-body h2, .markdown-body h3 { color: #fff; font-weight: 700; margin-top: 1.2em; margin-bottom: 0.5em; }
+        .markdown-body h1 { font-size: 1.5em; border-bottom: 1px solid #333; padding-bottom: 0.3em; }
+        .markdown-body pre { 
+            background: #18181b; padding: 1rem; border-radius: 0.75rem; 
+            border: 1px solid #27272a; overflow-x: auto; font-family: 'JetBrains Mono', monospace; 
+            margin: 1rem 0;
+        }
+        .markdown-body code { 
+            font-family: 'JetBrains Mono', monospace; background: rgba(139, 92, 246, 0.1); 
+            color: #c4b5fd; padding: 0.2em 0.4em; border-radius: 0.375rem; font-size: 0.9em; 
+        }
+        .markdown-body pre code { background: transparent; color: #e4e4e7; padding: 0; }
+        .markdown-body ul { list-style-type: disc; margin-left: 1.5em; margin-bottom: 1em; color: #a1a1aa; }
+        .markdown-body a { color: #a78bfa; text-decoration: none; border-bottom: 1px dashed #a78bfa; }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.33.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.561.0"
+  }
+}
+</script>
+</head>
+<body>
+    <div id="root"></div>
+</body>
+</html>
